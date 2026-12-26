@@ -143,7 +143,10 @@ export async function POST(request: Request) {
 
   if (message.method === "initialize") {
     const requested = message.params?.protocolVersion;
-    const protocolVersion = typeof requested === "string" ? requested : "2025-06-18";
+    const supportedVersions = ["2025-03-26", "2025-06-18", "2025-11-25"];
+    const protocolVersion = typeof requested === "string" && supportedVersions.includes(requested)
+      ? requested
+      : "2025-11-25";
     return rpc(message.id, {
       protocolVersion,
       capabilities: { tools: { listChanged: false } },
