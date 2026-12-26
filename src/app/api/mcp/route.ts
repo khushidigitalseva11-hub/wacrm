@@ -1,4 +1,4 @@
-import { WacrmClient, WacrmApiError } from "../../../../mcp-server/src/client";
+import { WacrmMcpClient, WacrmApiError } from "@/lib/mcp/client";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -126,10 +126,7 @@ export async function POST(request: Request) {
   }
 
   const token = match[1];
-  const client = new WacrmClient({
-    baseUrl: new URL(request.url).origin,
-    apiKey: token,
-  });
+  const client = new WacrmMcpClient(new URL(request.url).origin, token);
 
   // Validate the key against the CRM on every request; no credentials are persisted.
   try {
