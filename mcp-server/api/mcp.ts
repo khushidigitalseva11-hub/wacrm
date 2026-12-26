@@ -1,9 +1,9 @@
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { WacrmClient } from '../dist/client.js';
-import { registerTools } from '../dist/tools/index.js';
-import type { Config } from '../dist/config.js';
+import { WacrmClient } from '../src/client.js';
+import { registerTools } from '../src/tools/index.js';
+import type { Config } from '../src/config.js';
 
 type RequestWithBody = IncomingMessage & { body?: unknown };
 type VercelResponse = ServerResponse & {
@@ -11,8 +11,8 @@ type VercelResponse = ServerResponse & {
   json(body: unknown): void;
 };
 
-// Vercel's body parser must stay off: the MCP transport reads the raw
-// request stream and validates the JSON-RPC body itself.
+// Keep Vercel's body parser disabled: the MCP transport consumes the raw
+// request stream and validates the JSON-RPC payload itself.
 export const config = { api: { bodyParser: false } };
 
 export default async function handler(req: RequestWithBody, res: VercelResponse) {
@@ -36,8 +36,6 @@ export default async function handler(req: RequestWithBody, res: VercelResponse)
   const appConfig: Config = {
     baseUrl,
     apiKey: match[1],
-    // Write tools are opt-in at deployment level. The WACRM API still
-    // enforces the scopes granted to the caller's individual API key.
     enableWrites: process.env.WACRM_ENABLE_WRITES === 'true',
     enableBroadcasts: false,
   };
@@ -55,9 +53,7 @@ export default async function handler(req: RequestWithBody, res: VercelResponse)
     await transport.handleRequest(req, res);
   } catch (error) {
     console.error('WACRM MCP request failed:', error);
-    if (!res.headersSent) {
-      res.status(500).json({ error: 'MCP request failed.' });
-    }
+    if (!res.headersSent) res.status(500).json({ error: 'MCP request failed.' });
   } finally {
     await transport.close().catch(() => undefined);
     await server.close().catch(() => undefined);
