@@ -187,6 +187,7 @@ Key pages:
 - [Environment variables](https://fabulacrm.tech/docs/environment-variables?utm_source=github&utm_medium=readme)
 - [Deploy on Hostinger](https://fabulacrm.tech/docs/deployment-hostinger?utm_source=github&utm_medium=readme)
 - [Architecture](https://fabulacrm.tech/docs/architecture?utm_source=github&utm_medium=readme)
+- [ChatGPT / remote MCP connection](./docs/mcp-chatgpt.md) — authenticated Streamable HTTP endpoint for remote AI assistants
 - [Troubleshooting](https://fabulacrm.tech/docs/troubleshooting?utm_source=github&utm_medium=readme)
 - [WhatsApp connection troubleshooting](./docs/whatsapp-connection-troubleshooting.md)
   — what each "Save Configuration" error means, and the Meta code /
