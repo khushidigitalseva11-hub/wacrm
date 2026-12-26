@@ -48,7 +48,7 @@ function toolsForRequest(): ToolDefinition[] {
 
 function rpc(id: string | number | null | undefined, result: unknown): Response {
   return Response.json({ jsonrpc: "2.0", id: id ?? null, result }, {
-    headers: { "Cache-Control": "no-store", "MCP-Protocol-Version": "2025-06-18" },
+    headers: { "Cache-Control": "no-store", "MCP-Protocol-Version": "2025-06-18", "Access-Control-Allow-Origin": "*" },
   });
 }
 
@@ -100,7 +100,7 @@ export async function POST(request: Request) {
   if (!match) {
     return Response.json({ error: "Missing or invalid WACRM API bearer token." }, {
       status: 401,
-      headers: { "WWW-Authenticate": 'Bearer realm="wacrm-mcp"', "Cache-Control": "no-store" },
+      headers: { "WWW-Authenticate": 'Bearer realm="wacrm-mcp"', "Cache-Control": "no-store", "Access-Control-Allow-Origin": "*" },
     });
   }
 
@@ -135,7 +135,7 @@ export async function POST(request: Request) {
     if (error instanceof WacrmApiError && (error.status === 401 || error.status === 403)) {
       return Response.json({ error: "The WACRM API key is invalid, revoked, or expired." }, {
         status: 401,
-        headers: { "WWW-Authenticate": 'Bearer realm="wacrm-mcp"', "Cache-Control": "no-store" },
+        headers: { "WWW-Authenticate": 'Bearer realm="wacrm-mcp"', "Cache-Control": "no-store", "Access-Control-Allow-Origin": "*" },
       });
     }
     return rpcError(message.id, -32603, "Could not validate the WACRM API key. Try again later.", 503);
@@ -193,6 +193,7 @@ export function OPTIONS() {
       Allow: "POST, OPTIONS",
       "Access-Control-Allow-Methods": "POST, OPTIONS",
       "Access-Control-Allow-Headers": "Authorization, Content-Type, Accept, MCP-Protocol-Version",
+      "Access-Control-Allow-Origin": "*",
       "Cache-Control": "no-store",
     },
   });
