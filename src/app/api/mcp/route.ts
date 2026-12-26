@@ -55,7 +55,7 @@ function rpc(id: string | number | null | undefined, result: unknown): Response 
 function rpcError(id: string | number | null | undefined, code: number, message: string, status = 200): Response {
   return Response.json({ jsonrpc: "2.0", id: id ?? null, error: { code, message } }, {
     status,
-    headers: { "Cache-Control": "no-store", "MCP-Protocol-Version": "2025-06-18" },
+    headers: { "Cache-Control": "no-store", "MCP-Protocol-Version": "2025-06-18", "Access-Control-Allow-Origin": "*" },
   });
 }
 
