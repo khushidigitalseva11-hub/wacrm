@@ -96,7 +96,7 @@ async function callTool(client: WacrmClient, name: string, args: Record<string, 
 
 export async function POST(request: Request) {
   const authorization = request.headers.get("authorization") ?? "";
-  const match = /^Bearer\s+(wacrm_live_[A-Za-z0-9_-]+)$/i.exec(authorization);
+  const match = /^Bearer\s+(\S+)$/i.exec(authorization);
   if (!match) {
     return Response.json({ error: "Missing or invalid WACRM API bearer token." }, {
       status: 401,
