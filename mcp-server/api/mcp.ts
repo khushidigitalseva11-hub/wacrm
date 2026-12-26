@@ -21,6 +21,17 @@ export default async function handler(req: RequestWithBody, res: VercelResponse)
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
+  const origin = req.headers.origin;
+  const allowedOrigins = new Set(
+    (process.env.MCP_ALLOWED_ORIGINS ?? 'https://chatgpt.com,https://chat.openai.com')
+      .split(',')
+      .map((value) => value.trim())
+      .filter(Boolean),
+  );
+  if (origin && !allowedOrigins.has(origin)) {
+    return res.status(403).json({ error: 'Origin not allowed.' });
+  }
+
   const authorization = req.headers.authorization ?? '';
   const match = /^Bearer (wacrm_live_[A-Za-z0-9_-]+)$/i.exec(authorization);
   if (!match) {
